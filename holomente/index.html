@@ -1619,6 +1619,18 @@ function BrainNet({counts,sel,onSel,demo,showLabels=true}){
    </g>);})}
  </svg>);
 }
+/* ═══ CogniFit CAB: áreas → zonas del cerebro (correlato didáctico, no diagnóstico) ═══ */
+const CAB_AREAS=[
+ {id:'raz',n:'Razonamiento',subs:[['vel','Velocidad de procesamiento',['pref','tal']],['flex','Flexibilidad cognitiva',['pref']],['plan','Planificación',['pref']]]},
+ {id:'mem',n:'Memoria',subs:[['mctx','Memoria contextual',['limbico','tem']],['mtra','Memoria de trabajo',['pref']],['den','Denominación',['tem']],['mfon','Memoria fonológica a corto plazo',['tem','par']],['mnov','Memoria no verbal',['limbico','occ']],['mcp','Memoria a corto plazo',['limbico','pref']],['mvis','Memoria visual a corto plazo',['occ','limbico']]]},
+ {id:'ate',n:'Atención',subs:[['moni','Monitorización',['pref','limbico']],['inhi','Inhibición',['pref','estriado']],['adiv','Atención dividida',['pref','par']],['afoc','Atención focalizada',['pref','par']]]},
+ {id:'coo',n:'Coordinación',subs:[['cman','Coordinación ojo-mano',['mot','cer','par']],['trep','Tiempo de respuesta',['mot','cer']]]},
+ {id:'per',n:'Percepción',subs:[['reco','Reconocimiento',['tem']],['paud','Percepción auditiva',['tem']],['pvis','Percepción visual',['occ']],['esti','Estimación',['par']],['pesp','Percepción espacial',['par']],['esca','Escaneo visual',['occ','par']]]}];
+const CAB_BANDS=[{min:60,c:0x48bb78,n:'En buen nivel'},{min:35,c:0xecc94b,n:'En proceso'},{min:0,c:0xf56565,n:'Para entrenar'}];
+const cabBand=v=>CAB_BANDS.find(b=>v>=b.min);
+function cabProfile(cab){const sc=(cab&&cab.s)||{};const acc={};
+ CAB_AREAS.forEach(a=>a.subs.forEach(([id,n,rg])=>{if(sc[id]===undefined||sc[id]===''||isNaN(Number(sc[id])))return;rg.forEach(r=>{(acc[r]=acc[r]||[]).push(Number(sc[id]));});}));
+ const tint={};Object.keys(acc).forEach(r=>{const m=acc[r].reduce((x,y)=>x+y,0)/acc[r].length;tint[r]=cabBand(m).c;});return tint;}
 /* ═══ CEREBRO 3D (BodyParts3D, CC BY 4.0) ═══ */
 let _hm3dP=null;
 function loadHM3D(){if(window.HM3D)return Promise.resolve(window.HM3D);
@@ -1628,12 +1640,15 @@ function Cerebro3D({scene,editable,onScene}){
  const ref=useRef(null),api=useRef(null),Hm=useRef(null);
  const [ready,setReady]=useState(false);const [err,setErr]=useState('');const [sel,setSel]=useState(null);const [op,setOp]=useState(100);
  const regs=(scene&&scene.regions)||[];const note=(scene&&scene.note)||'';
+ const cab=(scene&&scene.cab)||null;const hasCab=!!(cab&&cab.s&&Object.keys(cab.s).some(k=>cab.s[k]!==''&&cab.s[k]!==undefined));
+ const [mode,setMode]=useState('zonas');
  useEffect(()=>{let dead=false;
   loadHM3D().then(h=>{Hm.current=h;return h.mount(ref.current,{highlight:regs,onPick:k=>setSel(k)});})
    .then(a=>{if(dead){a.destroy();return;}api.current=a;setReady(true);})
    .catch(()=>setErr('No se pudo cargar el cerebro 3D. Revisa tu conexión e inténtalo de nuevo.'));
   return()=>{dead=true;if(api.current){api.current.destroy();api.current=null;}};},[]);
  useEffect(()=>{if(api.current)api.current.setHighlight(regs);},[regs.join(','),ready]);
+ useEffect(()=>{if(!api.current)return;api.current.setTint(mode==='perfil'&&hasCab?cabProfile(cab):{});},[mode,JSON.stringify(cab&&cab.s),ready]);
  const R=ready?Hm.current.REGIONS:{};
  const keys=editable?Object.keys(R):(regs.length?regs:Object.keys(R));
  const chip=k=>{if(editable&&onScene){onScene({...(scene||{}),regions:regs.includes(k)?regs.filter(x=>x!==k):[...regs,k]});}
@@ -1647,9 +1662,20 @@ function Cerebro3D({scene,editable,onScene}){
    {err&&<div className="small" style={{position:'absolute',inset:0,display:'grid',placeItems:'center',padding:16,textAlign:'center'}}>{err}</div>}
   </div>
   {ready&&<label className="small muted" style={{display:'block'}}>Ver por dentro <input type="range" min="0" max="100" value={op} style={{width:'50%',verticalAlign:'middle'}} onChange={e=>{const v=Number(e.target.value);setOp(v);if(api.current)api.current.setOpacity(v/100);}}/></label>}
-  {ready&&<div className="filters">{keys.map(k=><button key={k} className={'fbtn'+((editable?regs.includes(k):sel===k)?' on':'')} onClick={()=>chip(k)}>{R[k].n}</button>)}</div>}
-  {info&&<div className="card"><b>{info.n}</b><p className="small" style={{margin:'.25rem 0 0'}}>{info.t}</p></div>}
+  {hasCab&&<div className="filters"><button className={'fbtn'+(mode==='zonas'?' on':'')} onClick={()=>setMode('zonas')}>Zonas destacadas</button><button className={'fbtn'+(mode==='perfil'?' on':'')} onClick={()=>setMode('perfil')}>Mi perfil cognitivo</button></div>}
+  {hasCab&&mode==='perfil'&&<div className="row small" style={{gap:'1rem',flexWrap:'wrap'}}>{CAB_BANDS.map(b=><span key={b.n} className="row" style={{gap:6}}><i style={{width:10,height:10,borderRadius:'50%',background:'#'+b.c.toString(16).padStart(6,'0'),display:'block'}}/>{b.n}</span>)}</div>}
+  {ready&&<div className="filters">{(mode==='perfil'&&hasCab&&!editable?Object.keys(R):keys).map(k=><button key={k} className={'fbtn'+((editable?regs.includes(k):sel===k)?' on':'')} onClick={()=>chip(k)}>{R[k].n}</button>)}</div>}
+  {info&&<div className="card"><b>{info.n}</b><p className="small" style={{margin:'.25rem 0 0'}}>{info.t}</p>
+   {hasCab&&mode==='perfil'&&(()=>{const L=[];CAB_AREAS.forEach(a=>a.subs.forEach(([id,n,rg])=>{const v=cab.s[id];if(rg.includes(sel)&&v!==undefined&&v!==''){L.push([n,Number(v)]);}}));
+    return L.length?<div style={{marginTop:'.6rem'}}><div className="label">Funciones de tu evaluación relacionadas con esta zona</div>{L.map(([n,v])=><div key={n} className="small" style={{display:'flex',justifyContent:'space-between',gap:8,padding:'2px 0'}}><span>{n}</span><span style={{color:'#'+cabBand(v).c.toString(16).padStart(6,'0'),fontWeight:700}}>{editable?v+' · ':''}{cabBand(v).n}</span></div>)}</div>:null;})()}
+  </div>}
+  {hasCab&&mode==='perfil'&&<p className="tiny muted">Colores orientativos a partir de tu evaluación cognitiva CogniFit{cab.date?' ('+cab.date+')':''}. Cada zona resume varias funciones y la relación entre función y zona es una simplificación didáctica. No es un diagnóstico.</p>}
   {!editable&&note&&<div className="card"><div className="label">Nota de tu mentor</div><p style={{margin:'.25rem 0 0'}}>{note}</p></div>}
+  {editable&&<div className="card"><div className="label">Resultados CogniFit (CAB) · puntuaciones 0–100</div>
+   <p className="tiny muted">Opcional. Con ellas el cerebro se colorea según el perfil de la persona (el cuestionario TDAH no se introduce aquí). Estos datos son de salud: el consentimiento debe incluirlos.</p>
+   <label className="tiny muted">Fecha de la evaluación</label><input className="inp" type="date" value={(cab&&cab.date)||''} onChange={e=>onScene&&onScene({...(scene||{}),cab:{...(cab||{s:{}}),date:e.target.value}})}/>
+   {CAB_AREAS.map(a=><div key={a.id} style={{marginTop:'.7rem'}}><b className="small">{a.n}</b><div className="grid3">{a.subs.map(([id,n])=><div key={id}><label className="tiny muted">{n}</label><input className="inp" type="number" min="0" max="100" value={(cab&&cab.s&&cab.s[id]!==undefined)?cab.s[id]:''} onChange={e=>{const c=cab||{date:'',s:{}};const s2={...(c.s||{})};const v=e.target.value;if(v==='')delete s2[id];else s2[id]=Math.max(0,Math.min(100,Number(v)));onScene&&onScene({...(scene||{}),cab:{...c,s:s2}});}}/></div>)}</div></div>)}
+  </div>}
   {editable&&<div><label className="label">Nota para la persona</label><textarea className="inp" rows={3} value={note} placeholder="Qué mirar y por qué…" onChange={e=>onScene&&onScene({...(scene||{}),note:e.target.value})}/></div>}
   <p className="tiny muted">Material de psicoeducación, no diagnóstico. Modelo simplificado de un cerebro adulto. BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution 4.0 International.</p>
  </div>);

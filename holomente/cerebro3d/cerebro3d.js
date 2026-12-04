@@ -38,12 +38,12 @@ function mount(el,opts,pack){
    var mat=new THREE.MeshStandardMaterial({color:0xd9a5a5,roughness:.75,transparent:true,side:THREE.DoubleSide});
    var ms=new THREE.Mesh(g,mat);ms.userData.k=k;grp.add(ms);all.push(ms);geoms.push(g);mats.push(mat);});
   sc.add(grp);});
- var sel=null,op=1,hi=opts.highlight||[];
+ var sel=null,op=1,hi=opts.highlight||[],tint={};
  function muted(k){return CORTEX.indexOf(k)>=0?0xd9a5a5:(k==='cer'?0xb8a0a0:0x9aa8bb);}
  function paint(){Object.keys(groups).forEach(function(k){groups[k].children.forEach(function(m){
   var on=sel===k||hi.indexOf(k)>=0;
-  m.material.color.set(on?REGIONS[k].c:muted(k));m.material.emissive.set(on?REGIONS[k].c:0x000000);m.material.emissiveIntensity=on?.18:0;
-  m.material.opacity=on?1:(CORTEX.indexOf(k)>=0?op:1);m.material.depthWrite=m.material.opacity>.95;});});}
+  var t=tint[k];if(t!==undefined){m.material.color.set(t);m.material.emissive.set(t);m.material.emissiveIntensity=(sel===k)?.5:.22;}else{m.material.color.set(on?REGIONS[k].c:muted(k));m.material.emissive.set(on?REGIONS[k].c:0x000000);m.material.emissiveIntensity=on?.18:0;}
+  m.material.opacity=(on||(t!==undefined&&sel===k))?1:(CORTEX.indexOf(k)>=0?op:1);m.material.depthWrite=m.material.opacity>.95;});});}
  var ray=new THREE.Raycaster(),mv=new THREE.Vector2(),moved=0;
  var ctl=new THREE.OrbitControls(cam,rd.domElement);ctl.enablePan=false;ctl.minDistance=2;ctl.maxDistance=7;ctl.addEventListener('change',function(){moved=1;});
  rd.domElement.addEventListener('pointerdown',function(){moved=0;});
@@ -56,6 +56,7 @@ function mount(el,opts,pack){
  paint();loop();
  return{
   setHighlight:function(a){hi=a||[];paint();},
+  setTint:function(o){tint=o||{};paint();},
   setSelected:function(k){sel=k;paint();},
   setOpacity:function(v){op=v;paint();},
   destroy:function(){dead=true;cancelAnimationFrame(raf);if(ro)ro.disconnect();ctl.dispose();geoms.forEach(function(g){g.dispose();});mats.forEach(function(m){m.dispose();});rd.dispose();if(rd.domElement.parentNode)rd.domElement.parentNode.removeChild(rd.domElement);}};
