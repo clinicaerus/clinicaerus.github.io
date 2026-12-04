@@ -350,11 +350,11 @@ const BRAND={name:'HoloMente',tagline:'e-Salud neuropsicoeducativa',org:'ASOC UN
 const SB_URL='https://qsblcozageloafwnyscl.supabase.co';
 const SB_KEY='sb_publishable_ibaF1p0nlIaOi_y8Ia_kGw_KTu3NMGa';
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'holomente-auth'}}):null;
-const PLAN_KEYS=['name','age','goals','tasks','nextSession','mentorMsg','theme','legacyId'];
+const PLAN_KEYS=['name','age','goals','tasks','nextSession','mentorMsg','theme','legacyId','brainScene'];
 const toProgress=(p,at)=>p?{v:3,id:p.id,n:p.name,a:p.age,at:String(at||new Date().toISOString()).slice(0,10),s:p.stars||0,g:p.goals||[],
  l:p.log||[],c:p.checkins||[],w:p.wheel||[],h:p.habits||{},d:(p.diary||[]).filter(x=>x.shared),no:p.notes||[],pr:p.projects||[]}:null;
 const applyPlan=(base,plan)=>{if(!plan)return base;const age=Number(plan.age!=null&&plan.age!==''?plan.age:base.age)||base.age||18;
- return{...base,name:plan.name||base.name||'',age,band:bandOf(age),tasks:plan.tasks||[],nextSession:plan.nextSession||'',mentorMsg:plan.mentorMsg||'',
+ return{...base,brainScene:plan.brainScene||base.brainScene||null,name:plan.name||base.name||'',age,band:bandOf(age),tasks:plan.tasks||[],nextSession:plan.nextSession||'',mentorMsg:plan.mentorMsg||'',
   ...(plan.theme?{theme:plan.theme}:{}),goals:(base.goals&&base.goals.length)?base.goals:(plan.goals||[])};};
 const cloud={
  async me(){if(!sb)return{error:'sin conexión'};
@@ -889,6 +889,13 @@ function Landing({onLogin,onMentorLogin,notice,resume}){
    <p className="sec-lead">Toca una zona y mira qué hace y con qué otras redes se comunica. Cada práctica de la plataforma entrena una de estas redes. Es un mapa simplificado: el cerebro trabaja en redes conectadas y cada persona tiene su propio funcionamiento.</p>
    <BrainExplorer/>
    <div className="filters" style={{marginTop:'1.5rem',justifyContent:'center'}}>{SYN_NODES.map(n=><span key={n.id} className="chip" style={{background:'#121A38',border:'1px solid #1C2548'}}><span style={{width:8,height:8,borderRadius:'50%',background:n.c,display:'inline-block'}}/>{n.n} · {REG[n.id].lab}</span>)}</div>
+  </div></div>
+
+  <div className="section" id="cerebro3d"><div className="wrap">
+   <div className="eyebrow">Por dentro</div>
+   <h2 className="h2">Y así es por dentro.</h2>
+   <p className="sec-lead">Un cerebro adulto en 3D para girarlo, quitarle la corteza y descubrir dónde viven la atención, la memoria, la emoción o la motivación. Es un modelo simplificado de apoyo a la psicoeducación, no una prueba diagnóstica.</p>
+   <Cerebro3DLanding/>
   </div></div>
 
   <div className="section dark" id="metodo"><div className="wrap">
@@ -1612,6 +1619,48 @@ function BrainNet({counts,sel,onSel,demo,showLabels=true}){
    </g>);})}
  </svg>);
 }
+/* ═══ CEREBRO 3D (BodyParts3D, CC BY 4.0) ═══ */
+let _hm3dP=null;
+function loadHM3D(){if(window.HM3D)return Promise.resolve(window.HM3D);
+ if(!_hm3dP)_hm3dP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='cerebro3d/cerebro3d.js';sc.onload=()=>res(window.HM3D);sc.onerror=()=>{_hm3dP=null;rej(new Error('hm3d'));};document.head.appendChild(sc);});
+ return _hm3dP;}
+function Cerebro3D({scene,editable,onScene}){
+ const ref=useRef(null),api=useRef(null),Hm=useRef(null);
+ const [ready,setReady]=useState(false);const [err,setErr]=useState('');const [sel,setSel]=useState(null);const [op,setOp]=useState(100);
+ const regs=(scene&&scene.regions)||[];const note=(scene&&scene.note)||'';
+ useEffect(()=>{let dead=false;
+  loadHM3D().then(h=>{Hm.current=h;return h.mount(ref.current,{highlight:regs,onPick:k=>setSel(k)});})
+   .then(a=>{if(dead){a.destroy();return;}api.current=a;setReady(true);})
+   .catch(()=>setErr('No se pudo cargar el cerebro 3D. Revisa tu conexión e inténtalo de nuevo.'));
+  return()=>{dead=true;if(api.current){api.current.destroy();api.current=null;}};},[]);
+ useEffect(()=>{if(api.current)api.current.setHighlight(regs);},[regs.join(','),ready]);
+ const R=ready?Hm.current.REGIONS:{};
+ const keys=editable?Object.keys(R):(regs.length?regs:Object.keys(R));
+ const chip=k=>{if(editable&&onScene){onScene({...(scene||{}),regions:regs.includes(k)?regs.filter(x=>x!==k):[...regs,k]});}
+  setSel(k);if(api.current)api.current.setSelected(k);};
+ const info=sel&&R[sel];
+ return(<div className="stack">
+  {editable&&<p className="small muted">Elige las regiones que quieres destacar para esta persona y escribe una nota. Ella las verá iluminadas en su plataforma. Pulsa «Guardar cambios» al terminar.</p>}
+  <div style={{position:'relative'}}>
+   <div ref={ref} style={{height:'min(52vh,440px)',minHeight:280,borderRadius:18,background:'#121A38',border:'1px solid #1C2548',overflow:'hidden'}}/>
+   {!ready&&!err&&<div className="small muted" style={{position:'absolute',inset:0,display:'grid',placeItems:'center',pointerEvents:'none'}}>Cargando cerebro…</div>}
+   {err&&<div className="small" style={{position:'absolute',inset:0,display:'grid',placeItems:'center',padding:16,textAlign:'center'}}>{err}</div>}
+  </div>
+  {ready&&<label className="small muted" style={{display:'block'}}>Ver por dentro <input type="range" min="0" max="100" value={op} style={{width:'50%',verticalAlign:'middle'}} onChange={e=>{const v=Number(e.target.value);setOp(v);if(api.current)api.current.setOpacity(v/100);}}/></label>}
+  {ready&&<div className="filters">{keys.map(k=><button key={k} className={'fbtn'+((editable?regs.includes(k):sel===k)?' on':'')} onClick={()=>chip(k)}>{R[k].n}</button>)}</div>}
+  {info&&<div className="card"><b>{info.n}</b><p className="small" style={{margin:'.25rem 0 0'}}>{info.t}</p></div>}
+  {!editable&&note&&<div className="card"><div className="label">Nota de tu mentor</div><p style={{margin:'.25rem 0 0'}}>{note}</p></div>}
+  {editable&&<div><label className="label">Nota para la persona</label><textarea className="inp" rows={3} value={note} placeholder="Qué mirar y por qué…" onChange={e=>onScene&&onScene({...(scene||{}),note:e.target.value})}/></div>}
+  <p className="tiny muted">Material de psicoeducación, no diagnóstico. Modelo simplificado de un cerebro adulto. BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution 4.0 International.</p>
+ </div>);
+}
+function Cerebro3DLanding(){const [on,setOn]=useState(false);
+ return on?<Cerebro3D/>:<div style={{textAlign:'center'}}><button className="btn btn-mg" onClick={()=>setOn(true)}>Explorar el cerebro en 3D</button></div>;}
+function Cerebro3DPersona({persona}){
+ return(<div className="stack"><h2 className="h2" style={{marginBottom:0}}>Mi cerebro en 3D</h2>
+  <p className="sec-lead" style={{marginTop:0}}>Gíralo con el dedo y toca una zona para saber qué hace. Las zonas iluminadas son las que tu mentor ha destacado para ti.</p>
+  <Cerebro3D scene={persona.brainScene}/></div>);
+}
 function BrainExplorer(){
  const [sel,setSel]=useState('lim');const [auto,setAuto]=useState(true);
  useEffect(()=>{if(!auto)return;const ids=SYN_NODES.map(n=>n.id);const t=setInterval(()=>setSel(c=>ids[(ids.indexOf(c)+1)%ids.length]),4200);return()=>clearInterval(t);},[auto]);
@@ -1920,9 +1969,9 @@ function PersonaApp({persona,update,onLogout,familyMode,setFamilyMode}){
  if(!persona.onboarded)return<div className={'themed th-'+th}><Onboarding persona={persona} update={update}/></div>;
  const overlay=act&&<ActivityOverlay item={act} persona={persona} update={update} onClose={()=>setAct(null)}/>;
  if(persona.band==='p'&&!familyMode)return<ThemeCtx.Provider value={th}><div className={'themed th-'+th}>{overlay}<KidsHome persona={persona} open={open} onFamily={()=>setFamilyMode(true)} onLogout={onLogout}/></div></ThemeCtx.Provider>;
- const NAV=[['brain',T.mapIcon,T.map],['today','route','Hoy'],['diary','edit_note','Diario'],['support','forum',th==='atlas'?'Apoyo':'Acompañamiento']];
+ const NAV=[['brain',T.mapIcon,T.map],['b3d','view_in_ar','Cerebro 3D'],['today','route','Hoy'],['diary','edit_note','Diario'],['support','forum',th==='atlas'?'Apoyo':'Acompañamiento']];
  const MapV=th==='atlas'?AtlasMap:th==='sinapsis'?SynMap:MiCerebro;
- const V={brain:<MapV persona={persona} update={update} open={open} go={setView}/>,today:<Hoy persona={persona} update={update} open={open} go={setView}/>,goals:<Objetivos persona={persona} update={update} open={open}/>,tools:<Herramientas persona={persona} open={open}/>,diary:<Diario persona={persona} update={update}/>,awards:<Logros persona={persona}/>,support:<Acompanamiento persona={persona} update={update} open={open}/>};
+ const V={brain:<MapV persona={persona} update={update} open={open} go={setView}/>,b3d:<Cerebro3DPersona persona={persona}/>,today:<Hoy persona={persona} update={update} open={open} go={setView}/>,goals:<Objetivos persona={persona} update={update} open={open}/>,tools:<Herramientas persona={persona} open={open}/>,diary:<Diario persona={persona} update={update}/>,awards:<Logros persona={persona}/>,support:<Acompanamiento persona={persona} update={update} open={open}/>};
  const av=th==='atlas'?'#C65D3B':th==='sinapsis'?'#5EE6D0':AGE_UI[persona.band].c;
  const avFg=th==='atlas'?'#fff':th==='sinapsis'?'#0A0F24':'var(--ink)';
  const menuEl=menu&&<PMenu persona={persona} update={update} setView={setView} familyMode={familyMode} setFamilyMode={setFamilyMode} onLogout={onLogout} style={menu} onClose={()=>setMenu(null)}/>;
@@ -2044,7 +2093,7 @@ function Ficha({m,save,del,back}){
  const set=(k,v)=>{setF(x=>({...x,[k]:v}));setDirty(true);};
  const commit=()=>{save(f);setDirty(false);};
  const band=bandOf(f.age);
- const T=[['plan','Perfil y plan'],['progress','Progreso'],['notes','Notas de sesión'],['invite','Invitación (QR)']];
+ const T=[['plan','Perfil y plan'],['progress','Progreso'],['notes','Notas de sesión'],['brain','Cerebro 3D'],['invite','Invitación (QR)']];
  return(<div>
   <button className="btn btn-ghost btn-sm" onClick={back} style={{marginBottom:'1rem'}}>← Personas</button>
   <div className="page-h between"><div><h1>{f.name||'Nueva persona'}</h1><p>{f.alias?f.alias+' · ':''}{BANDS[band].e} {BANDS[band].n} · {f.age} años · {f.linked?'📱 dispositivo vinculado':'📱 pendiente de QR'}</p></div>{dirty&&<button className="btn btn-mg" onClick={commit}>Guardar cambios</button>}</div>
@@ -2080,6 +2129,7 @@ function Ficha({m,save,del,back}){
   </div>}
   {tab==='progress'&&<Progreso m={f} save={x=>{setF(x);save(x);}}/>}
   {tab==='notes'&&<SessionNotes m={f} save={x=>{setF(x);save(x);}}/>}
+  {tab==='brain'&&<Cerebro3D scene={f.brainScene} editable onScene={v=>set('brainScene',v)}/>}
   {tab==='invite'&&<Invite m={f} dirty={dirty} commit={commit}/>}
  </div>);
 }
