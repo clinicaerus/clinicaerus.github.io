@@ -1631,6 +1631,11 @@ const cabBand=v=>CAB_BANDS.find(b=>v>=b.min);
 function cabProfile(cab){const sc=(cab&&cab.s)||{};const acc={};
  CAB_AREAS.forEach(a=>a.subs.forEach(([id,n,rg])=>{if(sc[id]===undefined||sc[id]===''||isNaN(Number(sc[id])))return;rg.forEach(r=>{(acc[r]=acc[r]||[]).push(Number(sc[id]));});}));
  const tint={};Object.keys(acc).forEach(r=>{const m=acc[r].reduce((x,y)=>x+y,0)/acc[r].length;tint[r]=cabBand(m).c;});return tint;}
+const INTUICION=[
+ {n:'1 · Primera impresión',ms:'milisegundos',r:['occ','pref'],t:'HIPÓTESIS (con apoyo experimental, aún en debate): una versión poco detallada de lo que vemos llegaría rápido, por la vía magnocelular, a la corteza orbitofrontal y prefrontal ventromedial. Allí se formaría una primera suposición sobre «qué es esto» que orientaría el procesamiento posterior.'},
+ {n:'2 · Aprendizaje implícito',ms:'sin pasar por la conciencia',r:['estriado'],t:'BIEN ESTABLECIDO: los ganglios basales (núcleo caudado y putamen) participan en el aprendizaje implícito y en la formación de hábitos, guardando con la experiencia asociaciones entre estímulos y resultados. Permiten responder sin deliberar cada vez, lo que libera carga a la corteza prefrontal.'},
+ {n:'3 · Esquemas guardados',ms:'recuerdo asociativo',r:['limbico'],t:'BIEN ESTABLECIDO: el hipocampo y la memoria asociativa permiten recuperar esquemas guardados. Si una situación nueva se parece en estructura a otras vividas, se reconoce el patrón y se anticipa qué esperar.'},
+ {n:'Circuito completo',ms:'trabajan en paralelo',r:['occ','pref','estriado','limbico'],t:'MARCO EXPLICATIVO: la intuición se entendería como la suma de estos circuitos en paralelo (una suposición rápida, un hábito aprendido y un patrón recordado) que llegan a la conciencia como «corazonada». Es una forma de organizar la evidencia, no un hallazgo único. Funciona mejor en entornos conocidos y puede fallar ante situaciones nuevas.'}];
 /* ═══ CEREBRO 3D (BodyParts3D, CC BY 4.0) ═══ */
 let _hm3dP=null;
 function loadHM3D(){if(window.HM3D)return Promise.resolve(window.HM3D);
@@ -1641,13 +1646,14 @@ function Cerebro3D({scene,editable,onScene}){
  const [ready,setReady]=useState(false);const [err,setErr]=useState('');const [sel,setSel]=useState(null);const [op,setOp]=useState(100);
  const regs=(scene&&scene.regions)||[];const note=(scene&&scene.note)||'';
  const cab=(scene&&scene.cab)||null;const hasCab=!!(cab&&cab.s&&Object.keys(cab.s).some(k=>cab.s[k]!==''&&cab.s[k]!==undefined));
- const [mode,setMode]=useState('zonas');
+ const [mode,setMode]=useState('zonas');const [step,setStep]=useState(0);
  useEffect(()=>{let dead=false;
   loadHM3D().then(h=>{Hm.current=h;return h.mount(ref.current,{highlight:regs,onPick:k=>setSel(k)});})
    .then(a=>{if(dead){a.destroy();return;}api.current=a;setReady(true);})
    .catch(()=>setErr('No se pudo cargar el cerebro 3D. Revisa tu conexión e inténtalo de nuevo.'));
   return()=>{dead=true;if(api.current){api.current.destroy();api.current=null;}};},[]);
- useEffect(()=>{if(api.current)api.current.setHighlight(regs);},[regs.join(','),ready]);
+ const hl=mode==='intuicion'?INTUICION[step].r:regs;
+ useEffect(()=>{if(api.current)api.current.setHighlight(hl);},[hl.join(','),ready]);
  useEffect(()=>{if(!api.current)return;api.current.setTint(mode==='perfil'&&hasCab?cabProfile(cab):{});},[mode,JSON.stringify(cab&&cab.s),ready]);
  const R=ready?Hm.current.REGIONS:{};
  const keys=editable?Object.keys(R):(regs.length?regs:Object.keys(R));
@@ -1662,9 +1668,10 @@ function Cerebro3D({scene,editable,onScene}){
    {err&&<div className="small" style={{position:'absolute',inset:0,display:'grid',placeItems:'center',padding:16,textAlign:'center'}}>{err}</div>}
   </div>
   {ready&&<label className="small muted" style={{display:'block'}}>Ver por dentro <input type="range" min="0" max="100" value={op} style={{width:'50%',verticalAlign:'middle'}} onChange={e=>{const v=Number(e.target.value);setOp(v);if(api.current)api.current.setOpacity(v/100);}}/></label>}
-  {hasCab&&<div className="filters"><button className={'fbtn'+(mode==='zonas'?' on':'')} onClick={()=>setMode('zonas')}>Zonas destacadas</button><button className={'fbtn'+(mode==='perfil'?' on':'')} onClick={()=>setMode('perfil')}>Mi perfil cognitivo</button></div>}
+  <div className="filters"><button className={'fbtn'+(mode==='zonas'?' on':'')} onClick={()=>setMode('zonas')}>Zonas destacadas</button>{hasCab&&<button className={'fbtn'+(mode==='perfil'?' on':'')} onClick={()=>setMode('perfil')}>Mi perfil cognitivo</button>}{editable&&<button className={'fbtn'+(mode==='intuicion'?' on':'')} onClick={()=>setMode('intuicion')}>Modelo: intuición (mentor)</button>}</div>
+  {mode==='intuicion'&&<div className="card"><div className="filters">{INTUICION.map((x,i)=><button key={i} className={'fbtn'+(step===i?' on':'')} onClick={()=>setStep(i)}>{x.n}</button>)}</div><p className="tiny muted" style={{margin:'.5rem 0 0'}}>Ritmo: {INTUICION[step].ms}</p><p style={{margin:'.25rem 0 0'}}>{INTUICION[step].t}</p><p className="tiny muted" style={{margin:'.5rem 0 0'}}>Modelo didáctico simplificado. En este cerebro 3D la corteza orbitofrontal y prefrontal ventromedial se muestran dentro de la corteza prefrontal, y el hipocampo dentro del grupo límbico (hipocampo, amígdala y cingulado). Es un marco explicativo, no un test ni un diagnóstico.</p></div>}
   {hasCab&&mode==='perfil'&&<div className="row small" style={{gap:'1rem',flexWrap:'wrap'}}>{CAB_BANDS.map(b=><span key={b.n} className="row" style={{gap:6}}><i style={{width:10,height:10,borderRadius:'50%',background:'#'+b.c.toString(16).padStart(6,'0'),display:'block'}}/>{b.n}</span>)}</div>}
-  {ready&&<div className="filters">{(mode==='perfil'&&hasCab&&!editable?Object.keys(R):keys).map(k=><button key={k} className={'fbtn'+((editable?regs.includes(k):sel===k)?' on':'')} onClick={()=>chip(k)}>{R[k].n}</button>)}</div>}
+  {ready&&<div className="filters">{mode==='intuicion'?[]:(mode==='perfil'&&hasCab&&!editable?Object.keys(R):keys).map(k=><button key={k} className={'fbtn'+((editable?regs.includes(k):sel===k)?' on':'')} onClick={()=>chip(k)}>{R[k].n}</button>)}</div>}
   {info&&<div className="card"><b>{info.n}</b><p className="small" style={{margin:'.25rem 0 0'}}>{info.t}</p>
    {hasCab&&mode==='perfil'&&(()=>{const L=[];CAB_AREAS.forEach(a=>a.subs.forEach(([id,n,rg])=>{const v=cab.s[id];if(rg.includes(sel)&&v!==undefined&&v!==''){L.push([n,Number(v)]);}}));
     return L.length?<div style={{marginTop:'.6rem'}}><div className="label">Funciones de tu evaluación relacionadas con esta zona</div>{L.map(([n,v])=><div key={n} className="small" style={{display:'flex',justifyContent:'space-between',gap:8,padding:'2px 0'}}><span>{n}</span><span style={{color:'#'+cabBand(v).c.toString(16).padStart(6,'0'),fontWeight:700}}>{editable?v+' · ':''}{cabBand(v).n}</span></div>)}</div>:null;})()}
