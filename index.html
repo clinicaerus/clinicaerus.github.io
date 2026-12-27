@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="description" content="UNIMED · Multiversidad AIDIA — Ecosistema vivo de conocimiento en ciencias médicas y ciencias de la complejidad. Barcelona."/>
 <title>UNIMED · Multiversidad AIDIA</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+<link rel="canonical" href="https://aidia.unimed-consulting.es/"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta property="og:type" content="website"/><meta property="og:locale" content="es_ES"/>
+<meta property="og:title" content="UNIMED · Multiversidad AIDIA"/><meta property="og:description" content="Formación en salud y ciencias de la complejidad. Primer módulo gratuito y sin registro."/><meta property="og:url" content="https://aidia.unimed-consulting.es/"/>
+<link href="/fonts/fonts.css" rel="stylesheet"/>
 <style>
 :root{
   --navy:#0f1f3d;--navy-mid:#1b3a6b;--blue:#2e6da4;--blue-light:#d6e8f5;
@@ -215,10 +219,54 @@ footer{background:#080f1e;padding:4rem 2rem 2rem;border-top:1px solid rgba(181,1
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
 .reveal.visible{opacity:1;transform:translateY(0);}
 
+/* LEGIBILIDAD */
+:root{--text-soft:#586180;}
+.section-tag{color:#8a6c17;font-size:.85rem;letter-spacing:.03em;text-transform:none;}
+.section-desc{font-size:1.02rem;}
+#fundamentos .section-title em,.semantica .section-title em{color:#4ec9c9;}
+#fundamentos p[style],#fundamentos .section-desc,.semantica .section-desc,.sem-info-desc,.acceso-desc{color:rgba(255,255,255,.8)!important;}
+#fundamentos p[style]{font-size:.95rem!important;}
+#fundamentos div[style*="rgba(255,255,255,.3)"],#fundamentos span[style*="rgba(255,255,255,.3)"],#fundamentos span[style*="rgba(255,255,255,.25)"],#fundamentos span[style*="rgba(255,255,255,.15)"]{color:rgba(255,255,255,.68)!important;}
+#fundamentos span[style*="font-size"]{font-size:.82rem!important;}
+#fundamentos div[style*="font-size:.7rem"],#fundamentos div[style*="font-size:.6rem"]{font-size:.78rem!important;letter-spacing:.02em!important;text-transform:none!important;}
+.pillar-desc,.curso-desc,.brazo-desc,.miembro-role{font-size:.92rem;}
+.curso-title,.noticia-title{font-size:1.3rem;}
+.curso-area,.curso-status{font-size:.8rem;letter-spacing:.02em;text-transform:none;}
+.curso-area.gold,.curso-area[style]{color:#7d6315!important;}
+.curso-status.active{background:#fff;color:#0a5a5e;}
+.curso-status.soon{background:rgba(8,15,30,.45);color:#fff;}
+.cursos-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));}
+.curso-go{margin-top:1rem;font-weight:500;color:var(--teal);}
+.curso-card:not([href]),.curso-card:not([href]):hover{cursor:default;transform:none;box-shadow:none;border-color:var(--warm-gray);}
+.ver-todos{font-size:.95rem;}
+.btag,.mtag,.noticia-date,.noticia-topic{font-size:.8rem;}
+.brazo-tagline,.nav-sub{color:rgba(255,255,255,.78);}
+.brazo-tagline{font-size:.88rem;}
+.nav-links a{color:rgba(255,255,255,.85);font-size:.82rem;}
+.stat-lbl{font-size:.85rem;letter-spacing:.02em;text-transform:none;color:rgba(255,255,255,.75);}
+.hero-desc{color:rgba(255,255,255,.8);}
+.hero-eyebrow{font-size:.85rem;letter-spacing:.02em;text-transform:none;color:#e0bd55;}
+.brazo-link{font-size:.95rem;}
+button.sem-node{font-family:inherit;font-size:.92rem;min-height:42px;color:#fff;}
+.sem-conn{font-size:.92rem;color:rgba(255,255,255,.75);}
+.sem-info-desc{font-size:.95rem;}
+.noticia-card,.acceso-opt{display:block;text-decoration:none;color:inherit;}
+.acceso-opt-title{font-size:1.05rem;}
+.acceso-opt-desc,.acceso-nota{font-size:.9rem;color:rgba(255,255,255,.75);}
+.footer-brand p,.footer-col a,.footer-col span,.footer-legal,.footer-legal a{font-size:.88rem;color:rgba(255,255,255,.7);}
+.footer-col span{display:block;margin-bottom:.5rem;}
+.footer-col h4{font-size:.9rem;letter-spacing:.02em;text-transform:none;color:#e0bd55;}
+button.hamburger{background:none;border:0;padding:12px 8px;}
+:focus-visible{outline:3px solid #e0bd55;outline-offset:3px;}
+section[id]{scroll-margin-top:60px;}
 /* RESPONSIVE */
 @media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr;}.sem-grid{grid-template-columns:1fr;}.acceso-options{grid-template-columns:1fr;}}
 @media(max-width:640px){.nav-links{display:none;}.hamburger{display:flex;}.hero{padding:6rem 1.25rem 3rem;}.hero-stats{gap:1.5rem;}section{padding:3rem 1.25rem!important;}.footer-top{grid-template-columns:1fr;}}
+@media(max-width:1050px){.nav-links{display:none;}.hamburger{display:flex;}}
+@media(max-width:640px){section.hero{padding:7.5rem 1.25rem 3rem!important;}nav{background:rgba(15,31,61,.97);}.nav-inner{padding:0 1.25rem;}.nav-title{font-size:.95rem;}.nav-sub{display:none;}.hero-inner{display:flex;flex-direction:column;align-items:flex-start;}.hero-desc{order:1;margin-bottom:2rem;}.hero-stats{order:2;}.hero-actions{margin-bottom:2rem;}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{animation:none!important;}.reveal{opacity:1;transform:none;transition:none;}}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none;}</style></noscript>
 </head>
 <body>
 
@@ -239,12 +287,9 @@ footer{background:#080f1e;padding:4rem 2rem 2rem;border-top:1px solid rgba(181,1
       <a href="#equipo">Equipo</a>
       <a href="#noticias">Noticias</a>
       <a href="repositorio.html">Repositorio</a>
-      <a href="soporte.html">Soporte</a>
-      <a href="#acceso" class="nav-cta">Acceder</a>
+            <a href="curso1.html" class="nav-cta">Empezar gratis</a>
     </div>
-    <div class="hamburger" onclick="toggleMenu()" id="hamburger">
-      <span></span><span></span><span></span>
-    </div>
+    <button type="button" class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
@@ -254,8 +299,7 @@ footer{background:#080f1e;padding:4rem 2rem 2rem;border-top:1px solid rgba(181,1
   <a href="#equipo" onclick="toggleMenu()">Equipo</a>
   <a href="#noticias" onclick="toggleMenu()">Noticias</a>
   <a href="repositorio.html" onclick="toggleMenu()">Repositorio</a>
-  <a href="soporte.html" onclick="toggleMenu()">Soporte Académico</a>
-  <a href="#acceso" onclick="toggleMenu()">Acceder</a>
+    <a href="curso1.html">Empezar gratis</a>
 </div>
 
 <!-- HERO -->
@@ -274,15 +318,97 @@ footer{background:#080f1e;padding:4rem 2rem 2rem;border-top:1px solid rgba(181,1
       Una arquitectura viva. Un modo de estar en el mundo del saber.
     </p>
     <div class="hero-actions">
-      <a href="#cursos" class="btn-primary">Explorar cursos</a>
+      <a href="curso1.html" class="btn-primary">Empezar la formación gratuita</a>
       <a href="#aidia" class="btn-outline">¿Qué es AIDIA?</a>
     </div>
     <div class="hero-stats">
-      <div class="stat-item"><span class="stat-val">3</span><span class="stat-lbl">Brazos operativos</span></div>
+      <div class="stat-item"><span class="stat-val">Gratis</span><span class="stat-lbl">Módulo 1 · sin registro</span></div>
       <div class="stat-div"></div>
       <div class="stat-item"><span class="stat-val">2019</span><span class="stat-lbl">Fundación</span></div>
       <div class="stat-div"></div>
       <div class="stat-item"><span class="stat-val">BCN</span><span class="stat-lbl">Barcelona · Sverige</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CURSOS -->
+<section class="cursos" id="cursos">
+  <div class="cursos-inner">
+    <div class="cursos-header">
+      <div>
+        <div class="section-tag reveal">Multiversidad AIDIA</div>
+        <h2 class="section-title reveal">Cursos y <em>módulos</em></h2>
+      </div>
+      <a href="cursos.html" class="ver-todos reveal">Ver todos →</a>
+    </div>
+    <div class="cursos-grid">
+
+      <!-- CURSO I -->
+      <a class="curso-card reveal" href="curso1.html" style="border:1.5px solid var(--teal);">
+        <div class="curso-img teal">
+          🔭
+          <span class="curso-status active">Gratis · Módulo 1 abierto</span>
+        </div>
+        <div class="curso-body">
+          <div class="curso-area teal">Curso I · Investigación</div>
+          <div class="curso-title">Salud y Medicina Basada en la Complejidad</div>
+          <div class="curso-desc">Nuevas evidencias científicas. Para profesionales sociosanitarios. Metodologías de sistemas complejos, medicina personalizada de precisión, ciencias ómicas integradas con el contexto y situación de vida de las personas.</div>
+          <div class="curso-go">Empezar →</div>
+        </div>
+      </a>
+
+      <!-- CURSO 0 -->
+      <a class="curso-card reveal" href="cursos.html#curso0">
+        <div class="curso-img" style="background:linear-gradient(135deg,#0f1f3d,#2e6da4);position:relative;">
+          ⭐
+          <span class="curso-status soon">En preparación</span>
+        </div>
+        <div class="curso-body">
+          <div class="curso-area" style="color:var(--gold);">Curso 0 · Fundacional · MH-AIAP</div>
+          <div class="curso-title">El conocimiento del conocimiento</div>
+          <div class="curso-desc">La propuesta del Método Holónico comporta la construcción del conocimiento desde la auto investigación acción participativa del Ser, agente del saber, con carácter ontológico-primario, basado en la complejidad-epistemología.</div>
+        </div>
+      </a>
+
+      <!-- CURSO A -->
+      <div class="curso-card reveal">
+        <div class="curso-img blue">
+          🎓
+          <span class="curso-status soon">Próximamente</span>
+        </div>
+        <div class="curso-body">
+          <div class="curso-area blue">Curso A · Andragogía</div>
+          <div class="curso-title">Aprender a Aprender desde la Complejidad</div>
+          <div class="curso-desc">El aprendizaje, desde la andragogía y el paradigma de las ciencias de la complejidad, reconoce a la persona como un sujeto adulto, autónomo y responsable de su propio proceso formativo. Para docentes y formadores.</div>
+        </div>
+      </div>
+
+      <!-- CURSO D -->
+      <div class="curso-card reveal">
+        <div class="curso-img gold">
+          🏥
+          <span class="curso-status soon">Próximamente</span>
+        </div>
+        <div class="curso-body">
+          <div class="curso-area gold">Curso D · Desarrollo</div>
+          <div class="curso-title">De la Teoría a la Práctica Sociosanitaria</div>
+          <div class="curso-desc">Praxis clínica holomédica. Integra dimensiones biológicas, cognitivas, psicológicas y sociales para comprender la salud y la enfermedad como procesos dinámicos y sistémicos. Para clínicos.</div>
+        </div>
+      </div>
+
+      <!-- CURSO I-A -->
+      <div class="curso-card reveal">
+        <div class="curso-img rose">
+          🚀
+          <span class="curso-status soon">Próximamente</span>
+        </div>
+        <div class="curso-body">
+          <div class="curso-area rose">Curso I-A · Innovación Abierta</div>
+          <div class="curso-title">HoloMed, CAPS Digital y Nuevos Paradigmas</div>
+          <div class="curso-desc">IA y la clínica. Explora la innovación en salud desde el enfoque HoloMed, integrando ciencias de la complejidad con CAPS Digital e inteligencia artificial en la práctica clínica. Para innovadores y tecnólogos.</div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -367,87 +493,6 @@ footer{background:#080f1e;padding:4rem 2rem 2rem;border-top:1px solid rgba(181,1
   </div>
 </section>
 
-<!-- CURSOS -->
-<section class="cursos" id="cursos">
-  <div class="cursos-inner">
-    <div class="cursos-header">
-      <div>
-        <div class="section-tag reveal">Multiversidad AIDIA</div>
-        <h2 class="section-title reveal">Cursos y <em>módulos</em></h2>
-      </div>
-      <a href="cursos.html" class="ver-todos reveal">Ver todos →</a>
-    </div>
-    <div class="cursos-grid">
-
-      <!-- CURSO 0 -->
-      <a class="curso-card reveal" href="cursos.html#curso0" style="border:1.5px solid rgba(181,146,42,.4);">
-        <div class="curso-img" style="background:linear-gradient(135deg,#0f1f3d,#2e6da4);position:relative;">
-          ⭐
-          <span class="curso-status active">Curso Estrella</span>
-        </div>
-        <div class="curso-body">
-          <div class="curso-area" style="color:var(--gold);">Curso 0 · Fundacional · MH-AIAP</div>
-          <div class="curso-title">El conocimiento del conocimiento</div>
-          <div class="curso-desc">La propuesta del Método Holónico comporta la construcción del conocimiento desde la auto investigación acción participativa del Ser, agente del saber, con carácter ontológico-primario, basado en la complejidad-epistemología.</div>
-        </div>
-      </a>
-
-      <!-- CURSO A -->
-      <div class="curso-card reveal">
-        <div class="curso-img blue">
-          🎓
-          <span class="curso-status soon">Próximamente</span>
-        </div>
-        <div class="curso-body">
-          <div class="curso-area blue">Curso A · Andragogía</div>
-          <div class="curso-title">Aprender a Aprender desde la Complejidad</div>
-          <div class="curso-desc">El aprendizaje, desde la andragogía y el paradigma de las ciencias de la complejidad, reconoce a la persona como un sujeto adulto, autónomo y responsable de su propio proceso formativo. Para docentes y formadores.</div>
-        </div>
-      </div>
-
-      <!-- CURSO I -->
-      <a class="curso-card reveal" href="curso1.html">
-        <div class="curso-img teal">
-          🔭
-          <span class="curso-status active">Módulo 1 abierto</span>
-        </div>
-        <div class="curso-body">
-          <div class="curso-area teal">Curso I · Investigación</div>
-          <div class="curso-title">Salud y Medicina Basada en la Complejidad</div>
-          <div class="curso-desc">Nuevas evidencias científicas. Para profesionales sociosanitarios. Metodologías de sistemas complejos, medicina personalizada de precisión, ciencias ómicas integradas con el contexto y situación de vida de las personas.</div>
-        </div>
-      </a>
-
-      <!-- CURSO D -->
-      <div class="curso-card reveal">
-        <div class="curso-img gold">
-          🏥
-          <span class="curso-status soon">Próximamente</span>
-        </div>
-        <div class="curso-body">
-          <div class="curso-area gold">Curso D · Desarrollo</div>
-          <div class="curso-title">De la Teoría a la Práctica Sociosanitaria</div>
-          <div class="curso-desc">Praxis clínica holomédica. Integra dimensiones biológicas, cognitivas, psicológicas y sociales para comprender la salud y la enfermedad como procesos dinámicos y sistémicos. Para clínicos.</div>
-        </div>
-      </div>
-
-      <!-- CURSO I-A -->
-      <div class="curso-card reveal">
-        <div class="curso-img rose">
-          🚀
-          <span class="curso-status soon">Próximamente</span>
-        </div>
-        <div class="curso-body">
-          <div class="curso-area rose">Curso I-A · Innovación Abierta</div>
-          <div class="curso-title">HoloMed, CAPS Digital y Nuevos Paradigmas</div>
-          <div class="curso-desc">IA y la clínica. Explora la innovación en salud desde el enfoque HoloMed, integrando ciencias de la complejidad con CAPS Digital e inteligencia artificial en la práctica clínica. Para innovadores y tecnólogos.</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
 <!-- TRES BRAZOS -->
 <section class="brazos" id="brazos">
   <div class="brazos-inner">
@@ -476,7 +521,7 @@ footer{background:#080f1e;padding:4rem 2rem 2rem;border-top:1px solid rgba(181,1
         <div class="brazo-body">
           <p class="brazo-desc">Atención sociosanitaria basada en las personas y sus relaciones. Autogestión de salud individual y comunitaria desde el paradigma de la complejidad y la medicina de precisión.</p>
           <div class="brazo-tags"><span class="btag teal">HoloMed</span><span class="btag teal">Medicina de Precisión</span><span class="btag teal">PGx · Nutrigenómica</span><span class="btag teal">CAPS Digital</span></div>
-          <a href="clinica.html" class="brazo-link">Ver clínica →</a>
+          <a href="https://www.unimed-consulting.es/servicios/atencion-consultiva.html" class="brazo-link">Ver atención consultiva →</a>
         </div>
       </div>
       <div class="brazo-card reveal">
@@ -488,7 +533,7 @@ footer{background:#080f1e;padding:4rem 2rem 2rem;border-top:1px solid rgba(181,1
         <div class="brazo-body">
           <p class="brazo-desc">Consultoría y asesoramiento a personas e instituciones en el ámbito sociosanitario basada en la complejidad. Formación de profesionales y organizaciones.</p>
           <div class="brazo-tags"><span class="btag purple">Consultoría clínica</span><span class="btag purple">Formación profesional</span><span class="btag purple">Asesoramiento institucional</span></div>
-          <a href="consulting.html" class="brazo-link">Ver consulting →</a>
+          <a href="https://www.unimed-consulting.es/" class="brazo-link">Ver UNIMED Consulting →</a>
         </div>
       </div>
     </div>
@@ -504,21 +549,21 @@ footer{background:#080f1e;padding:4rem 2rem 2rem;border-top:1px solid rgba(181,1
     <p class="section-desc reveal" style="color:rgba(255,255,255,.55);">Cada concepto es un nodo. Cada relación tiene significado. No es una biblioteca — es un ecosistema cognitivo en expansión permanente.</p>
     <div class="sem-grid">
       <div class="sem-nodes reveal">
-        <span class="sem-node blue" onclick="showNode('mhaiap')">MH-AIAP</span>
-        <span class="sem-node gold" onclick="showNode('sanalogia')">Sanalogía</span>
-        <span class="sem-node teal" onclick="showNode('holomed')">Holomedicina</span>
-        <span class="sem-node blue" onclick="showNode('complejidad')">Sistemas complejos</span>
-        <span class="sem-node teal" onclick="showNode('biologia')">Biología de sistemas</span>
-        <span class="sem-node gold" onclick="showNode('medunif')">Medicina Unificada</span>
-        <span class="sem-node purple" onclick="showNode('pgx')">Farmacogenómica</span>
-        <span class="sem-node teal" onclick="showNode('microbioma')">Microbioma</span>
-        <span class="sem-node gold" onclick="showNode('epigenomica')">Epigenómica</span>
-        <span class="sem-node blue" onclick="showNode('caps')">CAPS Digital</span>
-        <span class="sem-node purple" onclick="showNode('nutrigenomica')">Nutrigenómica</span>
-        <span class="sem-node teal" onclick="showNode('neurociencia')">Neurociencias médicas</span>
-        <span class="sem-node blue" onclick="showNode('cognitivas')">Ciencias cognitivas</span>
+        <button type="button" class="sem-node blue" onclick="showNode('mhaiap')">MH-AIAP</button>
+        <button type="button" class="sem-node gold" onclick="showNode('sanalogia')">Sanalogía</button>
+        <button type="button" class="sem-node teal" onclick="showNode('holomed')">Holomedicina</button>
+        <button type="button" class="sem-node blue" onclick="showNode('complejidad')">Sistemas complejos</button>
+        <button type="button" class="sem-node teal" onclick="showNode('biologia')">Biología de sistemas</button>
+        <button type="button" class="sem-node gold" onclick="showNode('medunif')">Medicina Unificada</button>
+        <button type="button" class="sem-node purple" onclick="showNode('pgx')">Farmacogenómica</button>
+        <button type="button" class="sem-node teal" onclick="showNode('microbioma')">Microbioma</button>
+        <button type="button" class="sem-node gold" onclick="showNode('epigenomica')">Epigenómica</button>
+        <button type="button" class="sem-node blue" onclick="showNode('caps')">CAPS Digital</button>
+        <button type="button" class="sem-node purple" onclick="showNode('nutrigenomica')">Nutrigenómica</button>
+        <button type="button" class="sem-node teal" onclick="showNode('neurociencia')">Neurociencias médicas</button>
+        <button type="button" class="sem-node blue" onclick="showNode('cognitivas')">Ciencias cognitivas</button>
       </div>
-      <div class="sem-info reveal" id="sem-info-box">
+      <div class="sem-info reveal" id="sem-info-box" aria-live="polite">
         <div class="sem-info-title" id="sem-title">Haz clic en un nodo</div>
         <div class="sem-info-desc" id="sem-desc">Cada término del glosario semántico está conectado con otros conceptos, módulos, personas y recursos del ecosistema UNIMED · AIDIA.</div>
         <div class="sem-connections" id="sem-conns"></div>
@@ -591,20 +636,27 @@ footer{background:#080f1e;padding:4rem 2rem 2rem;border-top:1px solid rgba(181,1
       </div>
     </div>
     <div class="noticias-grid">
-      <div class="noticia-card reveal">
+      <a class="noticia-card reveal" href="curso1.html">
+        <div class="noticia-img teal">🎓</div>
+        <div class="noticia-body">
+          <div class="noticia-meta"><span class="noticia-date">Dic 2026</span><span class="noticia-topic teal">Formación</span></div>
+          <div class="noticia-title">Abierto y gratuito el primer módulo del Curso I, «Salud y Medicina Basada en la Complejidad»</div>
+        </div>
+      </a>
+      <a class="noticia-card reveal" href="https://doi.org/10.5281/zenodo.19332340">
+        <div class="noticia-img gold">🔬</div>
+        <div class="noticia-body">
+          <div class="noticia-meta"><span class="noticia-date">2026</span><span class="noticia-topic gold">Investigación</span></div>
+          <div class="noticia-title">CAPS Digital UNIMED: un modelo de Atención Primaria de Salud Digital Transdisciplinar</div>
+        </div>
+      </a>
+      <a class="noticia-card reveal" href="#aidia">
         <div class="noticia-img teal">🌐</div>
         <div class="noticia-body">
           <div class="noticia-meta"><span class="noticia-date">Mar 2026</span><span class="noticia-topic teal">Multiversidad</span></div>
           <div class="noticia-title">Lanzamiento de la plataforma digital UNIMED · Multiversidad AIDIA</div>
         </div>
-      </div>
-      <div class="noticia-card reveal">
-        <div class="noticia-img gold">🔬</div>
-        <div class="noticia-body">
-          <div class="noticia-meta"><span class="noticia-date">2026</span><span class="noticia-topic gold">Investigación</span></div>
-          <div class="noticia-title">CAPS Digital: arquitectura de agente clínico con ontología OWL y marco HoloMed</div>
-        </div>
-      </div>
+      </a>
     </div>
   </div>
 </section>
@@ -613,18 +665,18 @@ footer{background:#080f1e;padding:4rem 2rem 2rem;border-top:1px solid rgba(181,1
 <section class="acceso" id="acceso">
   <div class="acceso-inner">
     <h2 class="acceso-title reveal">Entra al <em>ecosistema</em><br>UNIMED · AIDIA</h2>
-    <p class="acceso-desc reveal">Dos formas de acceder al portal académico. Próximamente registro abierto con email para toda la comunidad.</p>
+    <p class="acceso-desc reveal">Empieza hoy con una formación inicial gratuita, sin registro y a tu ritmo.</p>
     <div class="acceso-options reveal">
-      <div class="acceso-opt" onclick="window.location.href='soporte.html'">
-        <div class="acceso-opt-icon">🔑</div>
-        <div class="acceso-opt-title">Acceso con código</div>
-        <div class="acceso-opt-desc">Miembros del equipo UNIMED. Código de 4 dígitos asignado por la Junta Directiva.</div>
-      </div>
-      <div class="acceso-opt">
-        <div class="acceso-opt-icon">📧</div>
-        <div class="acceso-opt-title">Registro con email</div>
-        <div class="acceso-opt-desc">Próximamente — regístrate para acceder a la comunidad AIDIA.</div>
-      </div>
+      <a class="acceso-opt" href="curso1-modulo1.html">
+        <div class="acceso-opt-icon">🎓</div>
+        <div class="acceso-opt-title">Empezar el Módulo 1</div>
+        <div class="acceso-opt-desc">De la persona multidimensional a la acción participativa. 2 h 45 min, en dos sesiones.</div>
+      </a>
+      <a class="acceso-opt" href="cursos.html">
+        <div class="acceso-opt-icon">📚</div>
+        <div class="acceso-opt-title">Ver todos los cursos</div>
+        <div class="acceso-opt-desc">El catálogo de la Multiversidad, con lo abierto y lo que está en preparación.</div>
+      </a>
     </div>
     <p class="acceso-nota reveal">La Asociación UNIMED-Centro de desarrollo e innovación médica es una entidad sin ánimo de lucro registrada en Cataluña bajo la Ley 4/2018. El conocimiento es bien común.</p>
   </div>
@@ -645,29 +697,28 @@ footer{background:#080f1e;padding:4rem 2rem 2rem;border-top:1px solid rgba(181,1
         <h4>Plataforma</h4>
         <a href="#cursos">Cursos y módulos</a>
         <a href="repositorio.html">Repositorio académico</a>
-        <a href="soporte.html">Soporte académico</a>
-        <a href="#conocimiento">Conocimiento</a>
+                <a href="#conocimiento">Conocimiento</a>
         <a href="#noticias">Noticias</a>
       </div>
       <div class="footer-col">
         <h4>UNIMED</h4>
         <a href="#brazos">Multiversidad AIDIA</a>
-        <a href="clinica.html">Clínica</a>
-        <a href="consulting.html">Consulting</a>
+        <a href="https://www.unimed-consulting.es/servicios/atencion-consultiva.html">Clínica</a>
+        <a href="https://www.unimed-consulting.es/">Consulting</a>
         <a href="#equipo">Equipo</a>
       </div>
       <div class="footer-col">
         <h4>Sedes</h4>
-        <a href="#">C/ Baldiri Reixac 4-8, Barcelona</a>
-        <a href="#">C/ Tuset 34, Barcelona</a>
-        <a href="#">C/ Sant Pelegrí 3, Mataró</a>
-        <a href="#">Sverige</a>
+        <span>C/ Baldiri Reixac 4-8, Barcelona</span>
+        <span>C/ Tuset 34, Barcelona</span>
+        <span>C/ Sant Pelegrí 3, Mataró</span>
+        <span>Sverige</span>
         <a href="mailto:admin@unimed-aidia.org">Contacto</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span class="footer-legal">© 2026 Asociación UNIMED-Centro de desarrollo e innovación médica · Ley 4/2018 Cataluña · Sin ánimo de lucro</span>
-      <span class="footer-legal">clinicaerus.github.io</span>
+      <span class="footer-legal"><a href="https://www.unimed-consulting.es/politica-de-privacidad.html">Privacidad</a> · <a href="https://www.unimed-consulting.es/politica-de-cookies.html">Cookies</a></span>
     </div>
   </div>
 </footer>
@@ -677,7 +728,8 @@ window.addEventListener('scroll',()=>{
   document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>30);
 });
 function toggleMenu(){
-  document.getElementById('mobile-menu').classList.toggle('open');
+  const o=document.getElementById('mobile-menu').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded',o);
 }
 const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
@@ -705,7 +757,7 @@ function showNode(key){
   document.getElementById('sem-title').textContent=n.title;
   document.getElementById('sem-desc').textContent=n.desc;
   const c=document.getElementById('sem-conns');
-  c.innerHTML=n.conns.map(x=>`<div class="sem-conn">${x}</div>`).join('');
+  c.innerHTML=n.conns.map(x=>`<div class="sem-conn">${x.replace(/^→\s*/,'')}</div>`).join('');
 }
 </script>
 </body>
